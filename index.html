@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اسم و فامیل | بازی دورهمی آنلاین</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #0b1020;
@@ -55,7 +56,7 @@
 
     .btn {
       border: none; cursor: pointer; font-weight: 700; font-size: 0.95rem;
-      padding: 10px 16px; border-radius: 10px; color: #fff;
+      padding: 11px 16px; border-radius: 10px; color: #fff;
       background: var(--primary); transition: 0.15s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -74,7 +75,7 @@
     input:focus { border-color: var(--primary); }
     label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .grid-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 
     .letter-box {
@@ -86,6 +87,12 @@
       margin: 0 auto;
     }
 
+    .qr-box {
+      background: #fff; padding: 12px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 10px auto;
+    }
+
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
@@ -93,7 +100,6 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* جدول مقایسه‌ای نتایج روی تلویزیون */
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; min-width: 680px; background: #0f162c; }
     th, td { border: 1px solid var(--border); padding: 10px; text-align: center; vertical-align: middle; }
@@ -121,7 +127,11 @@
     .muted { color: var(--muted); font-size: 0.9rem; }
     .error-box {
       background: var(--danger-bg); border: 1px solid var(--danger);
-      color: #fecaca; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 600;
+      color: #fecaca; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 700;
+    }
+    .info-box {
+      background: rgba(79,124,255,0.14); border: 1px solid rgba(79,124,255,0.45);
+      color: #dbeafe; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 0.9rem;
     }
   </style>
 </head>
@@ -138,16 +148,17 @@
   <div id="homeView" class="grid-2">
     <div class="card">
       <h2 style="margin-top:0;">📺 ساخت اتاق جدید (تلویزیون / میزبان)</h2>
-      <p class="muted">یک اتاق جدید بسازید تا کد اتاق و لیست زنده روی تلویزیون نمایش داده شود.</p>
+      <p class="muted">یک اتاق جدید بسازید تا کد اتاق، QR Code و لیست زنده روی تلویزیون نمایش داده شود.</p>
       <div style="margin-bottom:12px;">
         <label>نام میزبان (اختیاری)</label>
         <input id="hostNameInput" placeholder="مثلاً: میزبان" />
       </div>
-      <button class="btn" style="width:100%;" onclick="createRoom()">ساخت اتاق جدید</button>
+      <button class="btn" id="btnCreateRoom" style="width:100%;" onclick="createRoom()">ساخت اتاق جدید</button>
     </div>
 
     <div class="card">
       <h2 style="margin-top:0;">📱 ورود بازیکن / پیوستن به اتاق</h2>
+      <div id="qrDetectedBanner" class="info-box hidden"></div>
       <div style="margin-bottom:10px;">
         <label>کد اتاق (۴ حرفی)</label>
         <input id="joinCodeInput" placeholder="مثلاً: AB12" style="text-transform:uppercase;" />
@@ -157,13 +168,14 @@
         <input id="playerNameInput" placeholder="اسم خودتان" />
       </div>
       <div style="margin-bottom:12px;">
-        <label>رمز ساده (برای بازگشت به بازی)</label>
+        <label>رمز ساده (برای بازگشت به بازی - اختیاری در ورود سریع)</label>
         <input id="playerPinInput" type="password" placeholder="مثلاً: 1234" />
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-success" style="flex:1;" onclick="joinAsPlayer()">ورود به بازی</button>
-        <button class="btn btn-ghost" onclick="joinAsTv()">نمایش روی تلویزیون</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-success" id="btnJoinPlayer" style="flex:1;" onclick="joinAsPlayer()">ورود به بازی</button>
+        <button class="btn btn-ghost" id="btnJoinTv" onclick="joinAsTv()">نمایش روی تلویزیون</button>
       </div>
+      <div id="joinStatusMsg" class="muted" style="margin-top:8px;"></div>
     </div>
   </div>
 
@@ -176,19 +188,29 @@
       <button class="btn btn-ghost btn-sm" style="margin-right:auto;" onclick="leaveRoom()">خروج از اتاق</button>
     </div>
 
-    <!-- ۱. نمای تلویزیون (وضعیت راند + حرف + کنترل میزبان) -->
+    <!-- ۱. نمای تلویزیون -->
     <div id="tvPanel" class="hidden">
-      <div class="card text-center">
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-          <span class="badge" id="tvRoundBadge">راند 1</span>
-          <span class="badge warn" id="tvStatusBadge">در انتظار شروع</span>
-          <span class="badge" id="tvStoppedByBadge" class="hidden"></span>
+      <div class="grid-2">
+        <div class="card text-center">
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <span class="badge" id="tvRoundBadge">راند 1</span>
+            <span class="badge warn" id="tvStatusBadge">در انتظار شروع</span>
+          </div>
+          <div class="letter-box" id="tvLetter">؟</div>
+          <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn" onclick="startRound()">🎲 شروع / حرف جدید</button>
+            <button class="btn btn-danger" onclick="triggerStop('میزبان')">✋ استاپ!</button>
+            <button class="btn btn-success" onclick="switchMode('results')">📊 نمایش نتایج راند</button>
+          </div>
         </div>
-        <div class="letter-box" id="tvLetter">؟</div>
-        <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="startRound()">🎲 شروع / حرف جدید</button>
-          <button class="btn btn-danger" onclick="triggerStop('میزبان')">✋ استاپ!</button>
-          <button class="btn btn-success" onclick="switchMode('results')">📊 نمایش نتایج راند</button>
+
+        <div class="card text-center">
+          <h3 style="margin-top:0;">📲 ورود سریع مهمان‌ها با QR Code</h3>
+          <div class="qr-box"><div id="tvQrCode"></div></div>
+          <div class="muted" style="word-break:break-all;" id="tvInviteLink"></div>
+          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="copyInviteLink()">📋 کپی لینک دعوت</button>
+          </div>
         </div>
       </div>
 
@@ -204,7 +226,7 @@
       </div>
     </div>
 
-    <!-- ۲. لیست مقایسه‌ای نتایج روی تلویزیون (امتیازدهی ۰/۵/۱۰ + تایید کل ردیف + کلیک برای رد کردن) -->
+    <!-- ۲. لیست مقایسه‌ای نتایج -->
     <div id="resultsPanel" class="hidden">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
@@ -261,10 +283,10 @@ let state = {
   playerId: null,
   playerName: '',
   roomData: null,
-  pollTimer: null
+  pollTimer: null,
+  lastQrCode: null
 };
 
-// نرمال‌سازی فارسی برای تشخیص دقیق جواب‌های تکراری
 function normalizeAnswer(str) {
   if (!str) return '';
   return String(str)
@@ -278,18 +300,29 @@ function normalizeAnswer(str) {
 
 function showError(msg) {
   const el = document.getElementById('errorBox');
-  if (!msg) { el.classList.add('hidden'); return; }
+  if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
   el.textContent = msg;
   el.classList.remove('hidden');
 }
 
+function setJoinStatus(msg) {
+  document.getElementById('joinStatusMsg').textContent = msg || '';
+}
+
 async function fbFetch(path, options = {}) {
-  const res = await fetch(`${DB_BASE}/${path}.json`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} در ارتباط با Firebase`);
-  return res.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(`${DB_BASE}/${path}.json`, {
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      ...options
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function genCode() {
@@ -303,9 +336,37 @@ function sanitizeId(name) {
   return encodeURIComponent(name.trim()).replace(/[.$\[\]#/]/g, '_');
 }
 
-// ساخت اتاق جدید
+function getInviteUrl(code) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('room', code);
+  return url.toString();
+}
+
+function renderQr(code) {
+  const container = document.getElementById('tvQrCode');
+  const linkEl = document.getElementById('tvInviteLink');
+  if (!container || !code) return;
+  const inviteUrl = getInviteUrl(code);
+  linkEl.textContent = inviteUrl;
+  if (state.lastQrCode === code && container.children.length > 0) return;
+  container.innerHTML = '';
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(container, { text: inviteUrl, width: 168, height: 168 });
+    state.lastQrCode = code;
+  }
+}
+
+function copyInviteLink() {
+  if (!state.roomCode) return;
+  const url = getInviteUrl(state.roomCode);
+  navigator.clipboard?.writeText(url).catch(() => {});
+  alert('لینک دعوت کپی شد: ' + url);
+}
+
 async function createRoom() {
   showError('');
+  const btn = document.getElementById('btnCreateRoom');
+  btn.disabled = true;
   try {
     const code = genCode();
     const initial = {
@@ -323,51 +384,78 @@ async function createRoom() {
     enterRoom();
   } catch (e) {
     showError('خطا در ساخت اتاق: ' + e.message);
+  } finally {
+    btn.disabled = false;
   }
 }
 
 async function joinAsTv() {
   showError('');
-  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
-  if (!code) return showError('لطفاً کد اتاق را وارد کنید.');
+  setJoinStatus('در حال بررسی اتاق...');
+  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) {
+    setJoinStatus('');
+    return showError('لطفاً کد اتاق را وارد کنید.');
+  }
   try {
     const data = await fbFetch(`rooms/${code}`);
-    if (!data) return showError('اتاقی با این کد پیدا نشد.');
+    if (!data) {
+      setJoinStatus('');
+      return showError(`اتاقی با کد ${code} در دیتابیس پیدا نشد.`);
+    }
     state.roomCode = code;
+    state.roomData = data;
     state.mode = 'tv';
+    setJoinStatus('');
     enterRoom();
   } catch (e) {
-    showError('خطا در ورود: ' + e.message);
+    setJoinStatus('');
+    showError('خطا در ورود به تلویزیون: ' + e.message);
   }
 }
 
 async function joinAsPlayer() {
   showError('');
-  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  setJoinStatus('در حال اتصال به اتاق...');
+  const code = document.getElementById('joinCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   const name = document.getElementById('playerNameInput').value.trim();
   const pin = document.getElementById('playerPinInput').value.trim();
-  if (!code || !name || !pin) return showError('کد اتاق، نام و رمز را کامل وارد کنید.');
+  if (!code || !name) {
+    setJoinStatus('');
+    return showError('کد اتاق و نام خودتان را وارد کنید.');
+  }
+  const btn = document.getElementById('btnJoinPlayer');
+  btn.disabled = true;
   try {
     const data = await fbFetch(`rooms/${code}`);
-    if (!data) return showError('اتاقی با این کد پیدا نشد.');
+    if (!data) {
+      setJoinStatus('');
+      return showError(`اتاقی با کد ${code} پیدا نشد.`);
+    }
     const pid = sanitizeId(name);
     const existing = data.players && data.players[pid];
-    if (existing && existing.pin && existing.pin !== pin) {
+    if (existing && existing.pin && pin && existing.pin !== pin) {
+      setJoinStatus('');
       return showError('این نام قبلاً با رمز دیگری ثبت شده است.');
     }
     if (!existing) {
       await fbFetch(`rooms/${code}/players/${pid}`, {
         method: 'PUT',
-        body: JSON.stringify({ name, pin, totalScore: 0, tabSwitches: 0 })
+        body: JSON.stringify({ name, pin: pin || '', totalScore: 0, tabSwitches: 0 })
       });
     }
     state.roomCode = code;
+    state.roomData = data;
     state.playerId = pid;
     state.playerName = name;
     state.mode = 'player';
+    setJoinStatus('');
     enterRoom();
   } catch (e) {
+    setJoinStatus('');
     showError('خطا در ورود بازیکن: ' + e.message);
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -375,6 +463,7 @@ function enterRoom() {
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('roomView').classList.remove('hidden');
   document.getElementById('topRoomInfo').innerHTML = `<span class="badge">کد اتاق: <b style="color:#fff; letter-spacing:1px;">${state.roomCode}</b></span>`;
+  renderQr(state.roomCode);
   switchMode(state.mode);
   if (state.pollTimer) clearInterval(state.pollTimer);
   pollRoom();
@@ -383,7 +472,7 @@ function enterRoom() {
 
 function leaveRoom() {
   if (state.pollTimer) clearInterval(state.pollTimer);
-  state = { roomCode: null, mode: 'tv', playerId: null, playerName: '', roomData: null, pollTimer: null };
+  state = { roomCode: null, mode: 'tv', playerId: null, playerName: '', roomData: null, pollTimer: null, lastQrCode: null };
   document.getElementById('roomView').classList.add('hidden');
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('topRoomInfo').innerHTML = '';
@@ -395,6 +484,7 @@ function switchMode(mode) {
     document.getElementById(m + 'Panel').classList.toggle('hidden', m !== mode);
     document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle('active', m === mode);
   });
+  if (mode === 'tv' && state.roomCode) renderQr(state.roomCode);
   renderAll();
 }
 
@@ -417,7 +507,6 @@ function getCats(data) {
   return Array.isArray(data.categories) ? data.categories : Object.keys(data.categories);
 }
 
-// شروع راند / تعویض حرف
 async function startRound() {
   const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
   await fbFetch(`rooms/${state.roomCode}`, {
@@ -447,7 +536,6 @@ async function triggerStop(byName) {
   pollRoom();
 }
 
-// ذخیره پاسخ‌های بازیکن
 let inputCache = {};
 async function saveMyAnswers() {
   if (!state.playerId || !state.roomData) return;
@@ -466,28 +554,25 @@ async function saveMyAnswers() {
   document.getElementById('saveStatus').textContent = '✅ ذخیره شد در ' + new Date().toLocaleTimeString('fa-IR');
 }
 
-// تشخیص خروج از تب (Anti-Cheat)
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden && state.roomCode && state.playerId && state.roomData?.status === 'playing') {
     const current = state.roomData.players?.[state.playerId]?.tabSwitches || 0;
-    const next = current + 1;
     try {
       await fbFetch(`rooms/${state.roomCode}/players/${state.playerId}/tabSwitches`, {
         method: 'PUT',
-        body: JSON.stringify(next)
+        body: JSON.stringify(current + 1)
       });
     } catch {}
   }
 });
 
-// محاسبه خودکار امتیاز ۰ / ۵ / ۱۰ با درنظرگرفتن ردشدن دستی
 function computeRoundScores(roundObj, playersObj, cats) {
   const answersObj = (roundObj && roundObj.answers) || {};
-  const rejectedObj = (roundObj && roundObj.rejected) || {}; // rejected[cat][pid] = true
+  const rejectedObj = (roundObj && roundObj.rejected) || {};
   const pids = Object.keys(playersObj || {});
 
-  const cellScores = {}; // cellScores[cat][pid] = { text, score, rejected, autoScore }
-  const roundTotals = {}; // roundTotals[pid] = number
+  const cellScores = {};
+  const roundTotals = {};
   pids.forEach(pid => roundTotals[pid] = 0);
 
   cats.forEach(cat => {
@@ -514,7 +599,6 @@ function computeRoundScores(roundObj, playersObj, cats) {
   return { cellScores, roundTotals };
 }
 
-// کلیک روی جواب یک نفر برای رد/تأیید
 async function toggleReject(cat, pid) {
   const data = state.roomData;
   const round = data.round || 1;
@@ -527,7 +611,6 @@ async function toggleReject(cat, pid) {
   pollRoom();
 }
 
-// دکمه «تأیید کل ردیف»
 async function approveAllInRow(cat) {
   const data = state.roomData;
   const round = data.round || 1;
@@ -538,7 +621,6 @@ async function approveAllInRow(cat) {
   pollRoom();
 }
 
-// ثبت و قفل نهایی راند
 async function lockAndSaveRound() {
   const data = state.roomData;
   const round = data.round || 1;
@@ -547,13 +629,12 @@ async function lockAndSaveRound() {
   const players = data.players || {};
   const { roundTotals } = computeRoundScores(data.rounds?.[round], players, cats);
 
-  // به‌روزرسانی امتیاز کل بازیکنان (کسر ۱ نمره منفی به‌ازای هر خروج از تب در این راند یا کل)
   const updates = {};
   Object.keys(players).forEach(pid => {
     const oldTotal = players[pid].totalScore || 0;
     const cheatPenalty = players[pid].tabSwitches || 0;
     updates[`players/${pid}/totalScore`] = oldTotal + (roundTotals[pid] || 0) - cheatPenalty;
-    updates[`players/${pid}/tabSwitches`] = 0; // ریست شمارنده جریمه برای راند بعد
+    updates[`players/${pid}/tabSwitches`] = 0;
   });
   updates[`rounds/${round}/locked`] = true;
   updates[`rounds/${round}/scores`] = roundTotals;
@@ -571,7 +652,6 @@ function renderAll() {
   const players = data.players || {};
   const pids = Object.keys(players);
 
-  // --- نمای تلویزیون ---
   document.getElementById('tvRoundBadge').textContent = `راند ${round}`;
   document.getElementById('tvLetter').textContent = data.currentLetter || '؟';
   const statusMap = {
@@ -582,20 +662,17 @@ function renderAll() {
   };
   document.getElementById('tvStatusBadge').textContent = statusMap[data.status] || data.status;
 
-  if (pids.length === 0) {
-    document.getElementById('tvPlayersList').innerHTML = 'هنوز بازیکنی وارد نشده است.';
-  } else {
-    document.getElementById('tvPlayersList').innerHTML = pids.map(pid => {
-      const p = players[pid];
-      const cheat = p.tabSwitches || 0;
-      return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border);">
-        <b>${p.name}</b>
-        <span class="badge ${cheat > 0 ? 'danger' : ''}">خروج از تب: ${cheat}</span>
-      </div>`;
-    }).join('');
-  }
+  document.getElementById('tvPlayersList').innerHTML = pids.length === 0
+    ? 'هنوز بازیکنی وارد نشده است.'
+    : pids.map(pid => {
+        const p = players[pid];
+        const cheat = p.tabSwitches || 0;
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border);">
+          <b>${p.name}</b>
+          <span class="badge ${cheat > 0 ? 'danger' : ''}">خروج از تب: ${cheat}</span>
+        </div>`;
+      }).join('');
 
-  // جدول امتیازات کل
   const sorted = pids.map(pid => players[pid]).sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
   document.getElementById('tvLeaderboard').innerHTML = sorted.length === 0
     ? 'هنوز بازیکنی ثبت نشده.'
@@ -604,7 +681,6 @@ function renderAll() {
         <span class="badge live">${p.totalScore || 0} امتیاز</span>
       </div>`).join('');
 
-  // --- نمای نتایج و داوری ---
   document.getElementById('resRoundNum').textContent = round;
   document.getElementById('resLetter').textContent = data.currentLetter || '؟';
   const isLocked = !!(data.rounds?.[round]?.locked);
@@ -645,7 +721,6 @@ function renderAll() {
     document.getElementById('resultsTableWrap').innerHTML = html;
   }
 
-  // --- نمای بازیکن ---
   if (state.playerId) {
     const me = players[state.playerId] || { name: state.playerName, tabSwitches: 0 };
     document.getElementById('meName').textContent = me.name;
@@ -672,6 +747,18 @@ function renderAll() {
     });
   }
 }
+
+// پر کردن خودکار کد اتاق اگر با QR Code وارد شده باشد
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = (params.get('room') || '').trim().toUpperCase();
+  if (roomParam) {
+    document.getElementById('joinCodeInput').value = roomParam;
+    const banner = document.getElementById('qrDetectedBanner');
+    banner.textContent = `کد اتاق ${roomParam} از لینک QR شناسایی شد. نام خود را وارد کنید و روی «ورود به بازی» بزنید.`;
+    banner.classList.remove('hidden');
+  }
+});
 </script>
 </body>
 </html>
