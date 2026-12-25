@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اسم و فامیل | بازی دورهمی آنلاین</title>
+  <title>اسم و فامیل | نسخه کامل دورهمی (v7)</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #141b33;
-      --card-2: #1c2545;
-      --border: #2a3663;
-      --text: #f3f6ff;
-      --muted: #9aa8d1;
+      --bg: #090d1a;
+      --card: #121930;
+      --card-2: #1a2444;
+      --border: #2a3969;
+      --text: #f4f7ff;
+      --muted: #9fb0dc;
       --primary: #4f7cff;
-      --primary-hover: #3b68ec;
+      --primary-hover: #3865ea;
       --success: #16a34a;
       --success-bg: rgba(22, 163, 74, 0.16);
       --warning: #eab308;
       --warning-bg: rgba(234, 179, 8, 0.16);
       --danger: #ef4444;
       --danger-bg: rgba(239, 68, 68, 0.16);
-      --radius: 14px;
+      --gold: #f59e0b;
+      --radius: 16px;
     }
     * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #18234a 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #1b2854 0%, var(--bg) 58%);
       color: var(--text);
       min-height: 100vh;
     }
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px; }
     .card {
-      background: rgba(20, 27, 51, 0.92);
+      background: rgba(18, 25, 48, 0.94);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.32);
     }
     .header {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
@@ -47,7 +48,7 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
     }
     .badge.live { color: #86efac; border-color: rgba(22,163,74,0.5); background: var(--success-bg); }
@@ -56,7 +57,7 @@
 
     .btn {
       border: none; cursor: pointer; font-weight: 700; font-size: 0.95rem;
-      padding: 11px 16px; border-radius: 10px; color: #fff;
+      padding: 11px 16px; border-radius: 11px; color: #fff;
       background: var(--primary); transition: 0.15s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -69,31 +70,48 @@
 
     input, select {
       width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0e1428; color: var(--text);
+      border: 1px solid var(--border); background: #0b1122; color: var(--text);
       font-size: 1rem; outline: none;
     }
-    input:disabled { opacity: 0.55; cursor: not-allowed; background: #090d1a; }
-    input:focus { border-color: var(--primary); }
+    input:disabled { opacity: 0.55; cursor: not-allowed; background: #070b16; }
+    input:focus, select:focus { border-color: var(--primary); }
     label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .grid-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
 
     .letter-box {
-      width: 120px; height: 120px; border-radius: 26px;
+      width: 136px; height: 136px; border-radius: 28px;
       background: linear-gradient(135deg, #4f7cff, #7c3aed);
       display: flex; align-items: center; justify-content: center;
-      font-size: 4.5rem; font-weight: 900; color: #fff;
-      box-shadow: 0 14px 35px rgba(79,124,255,0.4);
+      font-size: 4.8rem; font-weight: 900; color: #fff;
+      box-shadow: 0 16px 38px rgba(79,124,255,0.42);
       margin: 0 auto;
+    }
+    .countdown-overlay {
+      font-size: 5rem; font-weight: 900; color: #fde047;
+      text-shadow: 0 0 28px rgba(234,179,8,0.55);
+      animation: pulse 0.9s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(0.95); } to { transform: scale(1.08); } }
+
+    .avatar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .avatar-opt {
+      width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--card-2); display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; cursor: pointer;
+    }
+    .avatar-opt.selected { border-color: var(--primary); background: rgba(79,124,255,0.25); }
+    .avatar-img {
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--border); background: var(--card-2);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
     }
 
     .qr-box {
       background: #fff; padding: 12px; border-radius: 14px;
-      display: inline-flex; align-items: center; justify-content: center;
-      margin: 10px auto;
+      display: inline-flex; align-items: center; justify-content: center; margin: 10px auto;
     }
-
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
@@ -102,18 +120,26 @@
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; background: #0f162c; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; background: #0d1428; }
     th, td { border: 1px solid var(--border); padding: 10px; text-align: center; vertical-align: middle; }
-    th { background: #192244; color: #dbeafe; font-weight: 800; font-size: 0.95rem; }
-    td.cat-cell { background: #141c38; font-weight: 800; text-align: right; white-space: nowrap; }
+    th { background: #182244; color: #dbeafe; font-weight: 800; font-size: 0.92rem; }
+    td.cat-cell { background: #131b36; font-weight: 800; text-align: right; white-space: nowrap; }
+
+    .spotlight-box {
+      background: linear-gradient(135deg, rgba(79,124,255,0.16), rgba(124,58,237,0.16));
+      border: 1px solid rgba(79,124,255,0.45);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px; text-align: center;
+    }
+    .spotlight-title { font-size: 1.3rem; font-weight: 900; color: #dbeafe; margin-bottom: 8px; }
 
     .ans-cell {
-      cursor: pointer; transition: 0.15s; border-radius: 8px; padding: 8px 6px;
+      cursor: pointer; transition: 0.15s; border-radius: 9px; padding: 8px 6px;
       display: flex; flex-direction: column; gap: 4px; align-items: center;
       border: 1px solid transparent;
     }
     .ans-cell.readonly { cursor: default; }
     .ans-cell:not(.readonly):hover { border-color: var(--primary); }
+    .ans-cell.score-20 { background: rgba(16,185,129,0.22); border-color: rgba(16,185,129,0.65); }
     .ans-cell.score-10 { background: var(--success-bg); border-color: rgba(22,163,74,0.45); }
     .ans-cell.score-5 { background: var(--warning-bg); border-color: rgba(234,179,8,0.45); }
     .ans-cell.score-0 { background: rgba(255,255,255,0.03); color: var(--muted); }
@@ -121,12 +147,19 @@
       background: var(--danger-bg); border-color: rgba(239,68,68,0.55);
       text-decoration: line-through; color: #fca5a5;
     }
-    .ans-text { font-weight: 700; font-size: 1rem; word-break: break-word; }
-    .ans-pts { font-size: 0.78rem; font-weight: 800; opacity: 0.95; }
+    .ans-text { font-weight: 700; font-size: 0.98rem; word-break: break-word; }
+    .ans-pts { font-size: 0.76rem; font-weight: 800; }
+
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); cursor: pointer; font-size: 0.85rem; font-weight: 700;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .hidden { display: none !important; }
     .text-center { text-align: center; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
     .error-box {
       background: var(--danger-bg); border: 1px solid var(--danger);
       color: #fecaca; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-weight: 700;
@@ -135,6 +168,12 @@
       background: rgba(79,124,255,0.14); border: 1px solid rgba(79,124,255,0.45);
       color: #dbeafe; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 0.9rem;
     }
+    .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .podium-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: center;
+    }
+    .podium-card.first { border-color: var(--gold); box-shadow: 0 0 24px rgba(245,158,11,0.22); }
   </style>
 </head>
 <body>
@@ -149,30 +188,49 @@
   <!-- صفحه ورود / ساخت اتاق -->
   <div id="homeView" class="grid-2">
     <div class="card">
-      <h2 style="margin-top:0;">📺 ساخت اتاق جدید (تلویزیون / میزبان)</h2>
-      <p class="muted">یک اتاق جدید بسازید تا کد اتاق، QR Code و لیست زنده روی تلویزیون نمایش داده شود.</p>
+      <h2 style="margin-top:0;">📺 ساخت اتاق جدید (ادمین / تلویزیون)</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>تعداد راندها</label>
+          <select id="totalRoundsSelect">
+            <option value="3">۳ راند</option>
+            <option value="5" selected>۵ راند</option>
+            <option value="7">۷ راند</option>
+            <option value="10">۱۰ راند</option>
+          </select>
+        </div>
+        <div>
+          <label>رمز ادمین (اختیاری)</label>
+          <input id="hostPinInput" type="password" placeholder="مثلاً: 9999" />
+        </div>
+      </div>
       <div style="margin-bottom:12px;">
-        <label>رمز ادمین/میزبان (اختیاری - برای قفل کردن داوری)</label>
-        <input id="hostPinInput" type="password" placeholder="مثلاً: 9999 (خالی = بدون رمز)" />
+        <label>دسته‌بندی‌ها (قابل انتخاب)</label>
+        <div class="cat-chips" id="catSelectorChips"></div>
       </div>
       <button class="btn" id="btnCreateRoom" style="width:100%;" onclick="createRoom()">ساخت اتاق جدید</button>
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">📱 ورود بازیکن / پیوستن به اتاق</h2>
+      <h2 style="margin-top:0;">📱 ورود بازیکن / ادمین</h2>
       <div id="qrDetectedBanner" class="info-box hidden"></div>
-      <div style="margin-bottom:10px;">
-        <label>کد اتاق (۴ حرفی)</label>
-        <input id="joinCodeInput" placeholder="مثلاً: AB12" style="text-transform:uppercase;" />
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>کد اتاق</label>
+          <input id="joinCodeInput" placeholder="مثلاً: AB12" style="text-transform:uppercase;" />
+        </div>
+        <div>
+          <label>نام شما</label>
+          <input id="playerNameInput" placeholder="اسم خودتان" />
+        </div>
       </div>
       <div style="margin-bottom:10px;">
-        <label>نام شما</label>
-        <input id="playerNameInput" placeholder="اسم خودتان" />
-      </div>
-      <div style="margin-bottom:12px;">
-        <label>رمز ساده (برای بازگشت به بازی - اختیاری)</label>
+        <label>رمز ساده (برای محافظت از حساب بازیکن و ورود مجدد)</label>
         <input id="playerPinInput" type="password" placeholder="مثلاً: 1234" />
       </div>
+      <label>آواتار یا عکس شخصی</label>
+      <div class="avatar-row" id="avatarPicker"></div>
+      <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" style="margin-bottom:12px;" />
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-success" id="btnJoinPlayer" style="flex:1;" onclick="joinAsPlayer()">ورود به بازی</button>
         <button class="btn btn-ghost" id="btnJoinTv" onclick="joinAsTv()">ورود ادمین / تلویزیون</button>
@@ -183,34 +241,43 @@
 
   <!-- نمای داخل اتاق -->
   <div id="roomView" class="hidden">
-    <div class="tabs" id="roleTabs">
+    <div class="tabs">
       <button class="tab-btn" id="tabTv" onclick="switchMode('tv')">📺 نمای تلویزیون</button>
-      <button class="tab-btn" id="tabResults" onclick="switchMode('results')">📊 لیست نتایج و داوری</button>
-      <button class="tab-btn" id="tabPlayer" onclick="switchMode('player')">📱 صفحه من (بازیکن)</button>
-      <button class="btn btn-ghost btn-sm" style="margin-right:auto;" onclick="leaveRoom()">خروج از اتاق</button>
+      <button class="tab-btn" id="tabResults" onclick="switchMode('results')">📊 نتایج و داوری</button>
+      <button class="tab-btn" id="tabPlayer" onclick="switchMode('player')">📱 صفحه من</button>
+      <button class="tab-btn" id="tabWinner" onclick="switchMode('winner')">🏆 رده‌بندی و برنده</button>
+      <button class="btn btn-ghost btn-sm" style="margin-right:auto;" onclick="leaveRoom()">خروج</button>
     </div>
 
-    <!-- ۱. نمای تلویزیون (فقط ادمین/میزبان) -->
+    <!-- تلویزیون (فقط ادمین) -->
     <div id="tvPanel" class="hidden">
       <div class="grid-2">
         <div class="card text-center">
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-            <span class="badge" id="tvRoundBadge">راند 1</span>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <span class="badge" id="tvRoundBadge">راند 1 از 5</span>
             <span class="badge warn" id="tvStatusBadge">در انتظار شروع</span>
           </div>
+          <div id="tvCountdownBox" class="countdown-overlay hidden">5</div>
           <div class="letter-box" id="tvLetter">؟</div>
           <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="startRound()">🎲 شروع / حرف جدید</button>
-            <button class="btn btn-danger" onclick="triggerStop('میزبان')">✋ استاپ!</button>
-            <button class="btn btn-success" onclick="switchMode('results')">📊 نمایش نتایج راند</button>
+            <select id="roundTypeSelect" style="width:auto;">
+              <option value="normal">راند عادی</option>
+              <option value="gold">🥇 طلایی</option>
+              <option value="blitz">⚡ برق‌آسا</option>
+              <option value="last">🔚 حرف آخر</option>
+              <option value="random">🎲 شانسی</option>
+            </select>
+            <button class="btn btn-success" id="btnStartCountdown" onclick="startRoundWithCountdown()">▶️ شروع بازی (شمارش ۵ ثانیه)</button>
+            <button class="btn btn-danger" id="btnHostStop" onclick="triggerStopWithCountdown('میزبان')">✋ استاپ!</button>
+            <button class="btn" onclick="switchMode('results')">📊 نمایش نتایج</button>
           </div>
         </div>
 
         <div class="card text-center">
-          <h3 style="margin-top:0;">📲 ورود سریع مهمان‌ها با QR Code</h3>
+          <h3 style="margin-top:0;">📲 QR Code ورود سریع</h3>
           <div class="qr-box"><div id="tvQrCode"></div></div>
           <div class="muted" style="word-break:break-all;" id="tvInviteLink"></div>
-          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <div style="margin-top:10px;">
             <button class="btn btn-ghost btn-sm" onclick="copyInviteLink()">📋 کپی لینک دعوت</button>
           </div>
         </div>
@@ -218,59 +285,73 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="margin-top:0;">👥 بازیکنان آنلاین و هشدار خروج از تب</h3>
+          <h3 style="margin-top:0;">👥 بازیکنان و خروج از تب</h3>
           <div id="tvPlayersList" class="muted">هنوز بازیکنی وارد نشده است.</div>
         </div>
         <div class="card">
           <h3 style="margin-top:0;">🏆 جدول امتیازات کل</h3>
-          <div id="tvLeaderboard" class="muted">هنوز راندی ثبت و قفل نشده است.</div>
+          <div id="tvLeaderboard" class="muted">هنوز راندی قفل نشده است.</div>
         </div>
       </div>
     </div>
 
-    <!-- ۲. لیست مقایسه‌ای نتایج (برای ادمین قابل ویرایش؛ برای بازیکن فقط خواندنی) -->
+    <!-- نتایج و داوری -->
     <div id="resultsPanel" class="hidden">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
           <div>
-            <h2 style="margin:0;">📊 لیست نتایج راند <span id="resRoundNum">1</span> (حرف «<span id="resLetter">؟</span>»)</h2>
-            <p class="muted" id="resHelpText" style="margin:4px 0 0;">روی جواب هر نفر کلیک کنید تا <b>رد (۰)</b> یا <b>تأیید</b> شود. یکتا = <b>۱۰</b>، تکراری = <b>۵</b>، خالی/رد شده = <b>۰</b>.</p>
+            <h2 style="margin:0;">📊 نتایج راند <span id="resRoundNum">1</span> — حرف «<span id="resLetter">؟</span>»</h2>
+            <p class="muted" id="resHelpText" style="margin:4px 0 0;"></p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;" id="hostResultsActions">
+            <button class="btn btn-ghost btn-sm" onclick="revealNextTvCategory()">🎬 نمایش دسته بعدی</button>
+            <button class="btn btn-ghost btn-sm" onclick="revealAllTvCategories()">👁️ نمایش همه</button>
             <button class="btn btn-success" id="btnLockRound" onclick="lockAndSaveRound()">🔒 ثبت و قفل نهایی راند</button>
-            <button class="btn" onclick="startNextRound()">➡️ راند بعدی</button>
+            <button class="btn" id="btnNextRound" onclick="startNextRound()">➡️ راند بعدی</button>
           </div>
         </div>
-
         <div id="roundLockedAlert" class="badge live hidden" style="margin-bottom:10px; padding:8px 12px;">
-          ✅ این راند قفل و در جدول کل ثبت شده است (غیرقابل تغییر).
+          ✅ این راند قفل و در جدول کل ثبت شده است.
         </div>
-
+        <div id="tvSpotlightBox" class="spotlight-box hidden"></div>
         <div class="table-wrap" id="resultsTableWrap"></div>
       </div>
     </div>
 
-    <!-- ۳. نمای بازیکن -->
+    <!-- بازیکن -->
     <div id="playerPanel" class="hidden">
       <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <div>
-          <div style="font-size:1.1rem; font-weight:800;">بازیکن: <span id="meName">-</span></div>
-          <div class="muted">حرف این راند: <b style="font-size:1.3rem; color:#fff;" id="meLetter">؟</b> | وضعیت: <b id="meStatus">-</b></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="meAvatar"></span>
+          <div>
+            <div style="font-size:1.1rem; font-weight:800;" id="meName">-</div>
+            <div class="muted">حرف: <b style="font-size:1.3rem; color:#fff;" id="meLetter">؟</b> | وضعیت: <b id="meStatus">-</b></div>
+          </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="badge danger" id="meCheatBadge">خروج از تب: 0</span>
-          <button class="btn btn-danger" id="btnPlayerStop" onclick="triggerStop(state.playerName)">✋ استاپ!</button>
+          <button class="btn btn-danger" id="btnPlayerStop" onclick="triggerStopWithCountdown(state.playerName)">✋ استاپ!</button>
         </div>
       </div>
 
       <div class="card">
-        <div id="playerWaitNotice" class="info-box hidden">
-          ⏳ راند هنوز شروع نشده است (وضعیت: در انتظار شروع). به محض اینکه میزبان راند را شروع کند، فیلدها باز می‌شوند.
-        </div>
+        <div id="playerCountdownBanner" class="info-box hidden" style="text-align:center; font-size:1.3rem; font-weight:900;"></div>
+        <div id="playerWaitNotice" class="info-box hidden">⏳ منتظر شروع راند توسط ادمین باشید.</div>
         <div class="grid-cats" id="playerInputsGrid"></div>
         <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="muted" id="saveStatus">پاسخ‌ها هنگام زدن «استاپ» یا ذخیره ذخیره می‌شوند.</span>
-          <button class="btn btn-success" id="btnSaveAnswers" onclick="saveMyAnswers()">💾 ذخیره پاسخ‌ها</button>
+          <span class="muted" id="saveStatus">ذخیره خودکار هنگام تایپ و زمان استاپ فعال است.</span>
+          <button class="btn btn-success" id="btnSaveAnswers" onclick="saveMyAnswers(true)">💾 ذخیره فوری</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- برنده -->
+    <div id="winnerPanel" class="hidden">
+      <div class="card text-center">
+        <h2 style="margin-top:0;">🏆 رده‌بندی نهایی و برنده بازی</h2>
+        <div class="podium" id="winnerPodium"></div>
+        <div style="margin-top:20px;" id="hostPlayAgainWrap" class="hidden">
+          <button class="btn btn-success" id="btnPlayAgain" onclick="playAgain()">🔄 بازی دوباره با همین بازیکنان</button>
         </div>
       </div>
     </div>
@@ -279,31 +360,85 @@
 
 <script>
 const DB_BASE = 'https://esm-famil-project-default-rtdb.europe-west1.firebasedatabase.app';
-const LETTERS = ['ا','ب','پ','ت','ج','چ','ح','خ','د','ر','ز','س','ش','ص','ط','ع','ف','ق','ک','گ','ل','م','ن','و','ه','ی'];
-const DEFAULT_CATEGORIES = ['اسم','فامیل','شهر','کشور','حیوان','میوه','غذا','اشیا'];
+const ALL_CATEGORIES = ['اسم','فامیل','شهر','کشور','حیوان','میوه','غذا','اشیا','رنگ','ماشین','گل','شغل','بهانه دیر رسیدن','چیز داخل یخچال','لقب خنده‌دار','سوغاتی'];
+const ROUND_TYPES = { normal:'عادی', gold:'🥇 طلایی (امتیاز ×۲)', blitz:'⚡ برق‌آسا (۳ دسته، ۳۰ ثانیه)', last:'🔚 حرف آخر' };
+const LAST_LETTERS = ['ا','ت','د','ر','ز','س','ش','ل','م','ن','و','ه','ی'];
+let timeUpSent = 0;
+const AVATARS = ['😎','🦊','🦁','🐼','🦄','🐯','🤖','👑'];
+const VALID_LETTERS = ['ا','ب','پ','ت','ج','چ','ح','خ','د','ر','ز','س','ش','ع','ف','ق','ک','گ','ل','م','ن','و','ه','ی'];
+
+let selectedCategories = ['اسم','فامیل','شهر','کشور','حیوان','میوه','غذا','اشیا'];
+let selectedAvatar = AVATARS[0];
+let uploadedPhotoData = '';
+let inputCache = {};
+let lastRenderedRound = null;
+let loadedServerAnswersForRound = null;
+let autoSaveTimer = null;
+let lastAutoSavedStopRound = null;
+let autoSwitchedWinner = false;
 
 let state = {
   roomCode: null,
-  role: 'player', // 'host' | 'player'
-  mode: 'player', // 'tv' | 'results' | 'player'
+  role: 'player',
+  mode: 'player',
   playerId: null,
   playerName: '',
   roomData: null,
   pollTimer: null,
+  tickTimer: null,
   lastQrCode: null
 };
 
-let inputCache = {};
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeImageSrc(src) {
+  if (typeof src === 'string' && src.startsWith('data:image/')) return escapeHtml(src);
+  return '';
+}
+
+function normalizeLetter(ch) {
+  if (!ch) return '';
+  let c = String(ch).trim().charAt(0).toLowerCase();
+  if (c === 'آ' || c === 'أ' || c === 'إ') return 'ا';
+  if (c === 'ي') return 'ی';
+  if (c === 'ك') return 'ک';
+  return c;
+}
 
 function normalizeAnswer(str) {
   if (!str) return '';
   return String(str)
+    .replace(/[آأإ]/g, 'ا')
     .replace(/[ي]/g, 'ی')
     .replace(/[ك]/g, 'ک')
-    .replace(/[\u200c\s]+/g, '')
+    .replace(/[‌\s]+/g, '')
     .replace(/[-_—]+/g, '')
     .trim()
     .toLowerCase();
+}
+
+function playerKey(name) {
+  const clean = String(name || '').trim().toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '_');
+  let hash = 2166136261;
+  for (let i = 0; i < clean.length; i++) {
+    hash ^= clean.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return 'p_' + (hash >>> 0).toString(36);
+}
+
+async function hashPin(pin) {
+  if (!pin) return '';
+  const enc = new TextEncoder().encode(pin);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function showError(msg) {
@@ -313,9 +448,7 @@ function showError(msg) {
   el.classList.remove('hidden');
 }
 
-function setJoinStatus(msg) {
-  document.getElementById('joinStatusMsg').textContent = msg || '';
-}
+function setJoinStatus(msg) { document.getElementById('joinStatusMsg').textContent = msg || ''; }
 
 async function fbFetch(path, options = {}) {
   const controller = new AbortController();
@@ -340,8 +473,62 @@ function genCode() {
   return out;
 }
 
-function sanitizeId(name) {
-  return encodeURIComponent(name.trim()).replace(/[.$\[\]#/]/g, '_');
+function initHomeUi() {
+  const chipsEl = document.getElementById('catSelectorChips');
+  chipsEl.innerHTML = ALL_CATEGORIES.map(c => {
+    const active = selectedCategories.includes(c) ? 'active' : '';
+    return `<span class="chip ${active}" onclick="toggleCat('${c}')">${escapeHtml(c)}</span>`;
+  }).join('');
+
+  const avEl = document.getElementById('avatarPicker');
+  avEl.innerHTML = AVATARS.map((av, idx) =>
+    `<div class="avatar-opt ${idx === 0 ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</div>`
+  ).join('');
+}
+
+function toggleCat(cat) {
+  if (selectedCategories.includes(cat)) {
+    if (selectedCategories.length <= 3) return;
+    selectedCategories = selectedCategories.filter(c => c !== cat);
+  } else {
+    selectedCategories.push(cat);
+  }
+  initHomeUi();
+}
+
+function pickAvatar(av, el) {
+  selectedAvatar = av;
+  uploadedPhotoData = '';
+  document.querySelectorAll('.avatar-opt').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// برش مربعی مرکزی قبل از کوچک‌سازی تا عکس کش نیاید
+function handlePhotoUpload(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = Math.min(img.width, img.height);
+      const sx = (img.width - size) / 2;
+      const sy = (img.height - size) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 128; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, sx, sy, size, size, 0, 0, 128, 128);
+      uploadedPhotoData = canvas.toDataURL('image/jpeg', 0.72);
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function avatarHtml(p) {
+  const safeSrc = safeImageSrc(p && p.photo);
+  if (safeSrc) return `<img class="avatar-img" src="${safeSrc}" alt="avatar" />`;
+  return `<span class="avatar-img">${escapeHtml((p && p.avatar) || '😎')}</span>`;
 }
 
 function getInviteUrl(code) {
@@ -360,16 +547,21 @@ function renderQr(code) {
   if (state.lastQrCode === code && container.children.length > 0) return;
   container.innerHTML = '';
   if (typeof QRCode !== 'undefined') {
-    new QRCode(container, { text: inviteUrl, width: 168, height: 168 });
+    new QRCode(container, { text: inviteUrl, width: 164, height: 164 });
     state.lastQrCode = code;
   }
 }
 
 function copyInviteLink() {
   if (!state.roomCode) return;
-  const url = getInviteUrl(state.roomCode);
-  navigator.clipboard?.writeText(url).catch(() => {});
-  alert('لینک دعوت کپی شد: ' + url);
+  navigator.clipboard?.writeText(getInviteUrl(state.roomCode)).catch(() => {});
+  alert('لینک دعوت کپی شد.');
+}
+
+function pickUnusedLetter(usedLetters) {
+  const pool = VALID_LETTERS.filter(l => !usedLetters.includes(l));
+  if (pool.length === 0) return VALID_LETTERS[Math.floor(Math.random() * VALID_LETTERS.length)];
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 async function createRoom() {
@@ -378,13 +570,18 @@ async function createRoom() {
   btn.disabled = true;
   try {
     const code = genCode();
-    const hostPin = document.getElementById('hostPinInput').value.trim();
+    const totalRounds = parseInt(document.getElementById('totalRoundsSelect').value, 10) || 5;
+    const hostPinHash = await hashPin(document.getElementById('hostPinInput').value.trim());
     const initial = {
-      categories: DEFAULT_CATEGORIES,
-      hostPin,
+      categories: selectedCategories.slice(),
+      totalRounds,
+      hostPinHash,
       round: 1,
-      currentLetter: LETTERS[Math.floor(Math.random() * LETTERS.length)],
+      usedLetters: [],
+      currentLetter: '',
       status: 'waiting',
+      countdownEnd: 0,
+      revealedCount: 0,
       stoppedBy: '',
       players: {},
       rounds: {}
@@ -394,6 +591,7 @@ async function createRoom() {
     state.roomData = initial;
     state.role = 'host';
     state.mode = 'tv';
+    saveSession();
     enterRoom();
   } catch (e) {
     showError('خطا در ساخت اتاق: ' + e.message);
@@ -406,26 +604,21 @@ async function joinAsTv() {
   showError('');
   setJoinStatus('در حال بررسی اتاق...');
   const code = document.getElementById('joinCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const pin = document.getElementById('playerPinInput').value.trim();
-  if (!code) {
-    setJoinStatus('');
-    return showError('لطفاً کد اتاق را وارد کنید.');
-  }
+  const pinHash = await hashPin(document.getElementById('playerPinInput').value.trim());
+  if (!code) { setJoinStatus(''); return showError('کد اتاق را وارد کنید.'); }
   try {
     const data = await fbFetch(`rooms/${code}`);
-    if (!data) {
+    if (!data) { setJoinStatus(''); return showError(`اتاق ${code} پیدا نشد.`); }
+    if (data.hostPinHash && data.hostPinHash !== pinHash) {
       setJoinStatus('');
-      return showError(`اتاقی با کد ${code} در دیتابیس پیدا نشد.`);
-    }
-    if (data.hostPin && data.hostPin !== pin) {
-      setJoinStatus('');
-      return showError('رمز ادمین/میزبان صحیح نیست.');
+      return showError('رمز ادمین صحیح نیست.');
     }
     state.roomCode = code;
     state.roomData = data;
     state.role = 'host';
     state.mode = 'tv';
     setJoinStatus('');
+    saveSession();
     enterRoom();
   } catch (e) {
     setJoinStatus('');
@@ -435,32 +628,35 @@ async function joinAsTv() {
 
 async function joinAsPlayer() {
   showError('');
-  setJoinStatus('در حال اتصال به اتاق...');
+  setJoinStatus('در حال اتصال...');
   const code = document.getElementById('joinCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   const name = document.getElementById('playerNameInput').value.trim();
-  const pin = document.getElementById('playerPinInput').value.trim();
-  if (!code || !name) {
-    setJoinStatus('');
-    return showError('کد اتاق و نام خودتان را وارد کنید.');
-  }
+  const rawPin = document.getElementById('playerPinInput').value.trim();
+  const pinHash = await hashPin(rawPin);
+  if (!code || !name) { setJoinStatus(''); return showError('کد اتاق و نام را وارد کنید.'); }
   const btn = document.getElementById('btnJoinPlayer');
   btn.disabled = true;
   try {
     const data = await fbFetch(`rooms/${code}`);
-    if (!data) {
-      setJoinStatus('');
-      return showError(`اتاقی با کد ${code} پیدا نشد.`);
-    }
-    const pid = sanitizeId(name);
+    if (!data) { setJoinStatus(''); return showError(`اتاق ${code} پیدا نشد.`); }
+    const pid = playerKey(name);
     const existing = data.players && data.players[pid];
-    if (existing && existing.pin && pin && existing.pin !== pin) {
+    // اصلاح امنیتی: اگر بازیکن رمز دارد، حتی با رمز خالی هم نمی‌توان وارد شد
+    if (existing && existing.pinHash && existing.pinHash !== pinHash) {
       setJoinStatus('');
-      return showError('این نام قبلاً با رمز دیگری ثبت شده است.');
+      return showError('این نام با رمز ثبت شده است. لطفاً رمز صحیح را وارد کنید.');
     }
     if (!existing) {
       await fbFetch(`rooms/${code}/players/${pid}`, {
         method: 'PUT',
-        body: JSON.stringify({ name, pin: pin || '', totalScore: 0, tabSwitches: 0 })
+        body: JSON.stringify({
+          name,
+          pinHash,
+          avatar: selectedAvatar,
+          photo: uploadedPhotoData || '',
+          totalScore: 0,
+          tabSwitches: 0
+        })
       });
     }
     state.roomCode = code;
@@ -470,13 +666,25 @@ async function joinAsPlayer() {
     state.playerName = name;
     state.mode = 'player';
     setJoinStatus('');
+    saveSession();
     enterRoom();
   } catch (e) {
     setJoinStatus('');
-    showError('خطا در ورود بازیکن: ' + e.message);
+    showError('خطا در ورود: ' + e.message);
   } finally {
     btn.disabled = false;
   }
+}
+
+function saveSession() {
+  try {
+    sessionStorage.setItem('esm_session', JSON.stringify({
+      roomCode: state.roomCode,
+      role: state.role,
+      playerId: state.playerId,
+      playerName: state.playerName
+    }));
+  } catch {}
 }
 
 function applyRolePermissions() {
@@ -484,31 +692,42 @@ function applyRolePermissions() {
   document.getElementById('tabTv').classList.toggle('hidden', !isHost);
   document.getElementById('tabPlayer').classList.toggle('hidden', isHost);
   document.getElementById('hostResultsActions').classList.toggle('hidden', !isHost);
+  const paWrap = document.getElementById('hostPlayAgainWrap');
+  if (paWrap) paWrap.classList.toggle('hidden', !isHost);
   document.getElementById('resHelpText').innerHTML = isHost
-    ? 'روی جواب هر نفر کلیک کنید تا <b>رد (۰)</b> یا <b>تأیید</b> شود. یکتا = <b>۱۰</b>، تکراری = <b>۵</b>، خالی/رد شده = <b>۰</b>.'
-    : 'نمای خواندنی نتایج راند (فقط ادمین می‌تواند امتیازها را تغییر دهد یا راند را قفل کند).';
+    ? 'کلیک روی جواب = رد/تأیید. تک‌جوابی = <b>۲۰</b>، یکتا = <b>۱۰</b>، تکراری = <b>۵</b>، خالی/رد/مغایر حرف = <b>۰</b>.'
+    : 'نمای خواندنی نتایج (برای رأی مشکوک یا پس گرفتن آن کلیک کنید).';
 }
 
 function enterRoom() {
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('roomView').classList.remove('hidden');
-  const roleLabel = state.role === 'host' ? 'ادمین/تلویزیون' : 'بازیکن';
   document.getElementById('topRoomInfo').innerHTML = `
-    <span class="badge">${roleLabel}</span>
-    <span class="badge">کد اتاق: <b style="color:#fff; letter-spacing:1px;">${state.roomCode}</b></span>
+    <span class="badge">${state.role === 'host' ? 'ادمین/تلویزیون' : 'بازیکن'}</span>
+    <span class="badge">کد اتاق: <b style="color:#fff;">${escapeHtml(state.roomCode)}</b></span>
   `;
   applyRolePermissions();
   renderQr(state.roomCode);
   switchMode(state.mode);
   if (state.pollTimer) clearInterval(state.pollTimer);
+  if (state.tickTimer) clearInterval(state.tickTimer);
   pollRoom();
-  state.pollTimer = setInterval(pollRoom, 2000);
+  state.pollTimer = setInterval(pollRoom, 1500);
+  // تایمر سریع ۳۰۰ms برای شمارش معکوس روان
+  state.tickTimer = setInterval(updateCountdownUi, 300);
 }
 
 function leaveRoom() {
   if (state.pollTimer) clearInterval(state.pollTimer);
+  if (state.tickTimer) clearInterval(state.tickTimer);
+  if (autoSaveTimer) clearTimeout(autoSaveTimer);
+  sessionStorage.removeItem('esm_session');
   inputCache = {};
-  state = { roomCode: null, role: 'player', mode: 'player', playerId: null, playerName: '', roomData: null, pollTimer: null, lastQrCode: null };
+  lastRenderedRound = null;
+  loadedServerAnswersForRound = null;
+  lastAutoSavedStopRound = null;
+  autoSwitchedWinner = false;
+  state = { roomCode: null, role: 'player', mode: 'player', playerId: null, playerName: '', roomData: null, pollTimer: null, tickTimer: null, lastQrCode: null };
   document.getElementById('roomView').classList.add('hidden');
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('topRoomInfo').innerHTML = '';
@@ -518,7 +737,7 @@ function switchMode(mode) {
   if (mode === 'tv' && state.role !== 'host') mode = 'player';
   if (mode === 'player' && state.role === 'host') mode = 'tv';
   state.mode = mode;
-  ['tv','results','player'].forEach(m => {
+  ['tv','results','player','winner'].forEach(m => {
     document.getElementById(m + 'Panel').classList.toggle('hidden', m !== mode);
     document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle('active', m === mode);
   });
@@ -533,83 +752,150 @@ async function pollRoom() {
     if (data) {
       state.roomData = data;
       document.getElementById('connBadge').textContent = 'متصل به Firebase';
+
+      // ذخیره خودکار به محض دیدن stopping یا stopped روی گوشی بازیکن (با امکان تلاش مجدد در صورت خطا)
+      const curRound = data.round || 1;
+      if (state.role === 'player' && state.playerId && !data.rounds?.[curRound]?.locked) {
+        if ((data.status === 'stopping' || data.status === 'stopped') && lastAutoSavedStopRound !== curRound) {
+          const ok = await saveMyAnswers(true);
+          if (ok) lastAutoSavedStopRound = curRound;
+        }
+      }
+
+      // انتقال خودکار همه به صفحه برنده پس از اتمام بازی
+      if (data.status === 'finished' && !autoSwitchedWinner) {
+        autoSwitchedWinner = true;
+        switchMode('winner');
+        return;
+      }
+      if (data.status === 'waiting' && autoSwitchedWinner) {
+        autoSwitchedWinner = false;
+        switchMode(state.role === 'host' ? 'tv' : 'player');
+        return;
+      }
+
       renderAll();
     }
-  } catch (e) {
-    document.getElementById('connBadge').textContent = 'قطع موقت اتصال';
+  } catch {
+    document.getElementById('connBadge').textContent = 'قطع موقت';
   }
 }
 
 function getCats(data) {
-  if (!data || !data.categories) return DEFAULT_CATEGORIES;
+  if (data && data.roundCats) return data.roundCats;
+  if (!data || !data.categories) return selectedCategories;
   return Array.isArray(data.categories) ? data.categories : Object.keys(data.categories);
 }
 
-async function startRound() {
-  if (state.role !== 'host') return;
-  const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+async function startRoundWithCountdown() {
+  if (state.role !== 'host' || !state.roomData) return;
+  if (state.roomData.status !== 'waiting') return;
+  const used = Array.isArray(state.roomData.usedLetters) ? state.roomData.usedLetters : [];
+  let type = document.getElementById('roundTypeSelect').value;
+  if (type === 'random') { const k = Object.keys(ROUND_TYPES); type = k[Math.floor(Math.random() * k.length)]; }
+  let letter = pickUnusedLetter(used);
+  if (type === 'last') {
+    const free = LAST_LETTERS.filter(l => !used.includes(l));
+    const pool = free.length ? free : LAST_LETTERS;
+    letter = pool[Math.floor(Math.random() * pool.length)];
+  }
+  const all = Object.values(state.roomData.categories);
+  const roundCats = type === 'blitz' ? all.sort(() => Math.random() - 0.5).slice(0, 3) : null;
+  const endTs = Date.now() + 5000;
   await fbFetch(`rooms/${state.roomCode}`, {
     method: 'PATCH',
-    body: JSON.stringify({ currentLetter: letter, status: 'playing', stoppedBy: '' })
+    body: JSON.stringify({
+      status: 'countdown',
+      countdownEnd: endTs,
+      currentLetter: letter,
+      roundType: type, roundCats, playEndsAt: 0,
+      usedLetters: [...used, letter],
+      revealedCount: 0,
+      stoppedBy: ''
+    })
   });
   pollRoom();
 }
 
-async function startNextRound() {
-  if (state.role !== 'host') return;
-  const nextR = (state.roomData?.round || 1) + 1;
-  const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+async function triggerStopWithCountdown(byName) {
+  if (!state.roomData || state.roomData.status !== 'playing') return;
+  if (state.role === 'player') await saveMyAnswers(true);
+  const endTs = Date.now() + 5000;
   await fbFetch(`rooms/${state.roomCode}`, {
     method: 'PATCH',
-    body: JSON.stringify({ round: nextR, currentLetter: letter, status: 'playing', stoppedBy: '' })
+    body: JSON.stringify({ status: 'stopping', countdownEnd: endTs, stoppedBy: byName || 'بازیکن' })
   });
-  switchMode('tv');
   pollRoom();
 }
 
-async function triggerStop(byName) {
-  await fbFetch(`rooms/${state.roomCode}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ status: 'stopped', stoppedBy: byName || 'بازیکن' })
-  });
-  if (state.playerId) await saveMyAnswers(true);
-  pollRoom();
+async function finalizeStopNow() {
+  if (!state.roomCode || !state.roomData || state.roomData.status !== 'stopping') return;
+  if (state.role === 'player') await saveMyAnswers(true);
+  if (state.role === 'host') {
+    await fbFetch(`rooms/${state.roomCode}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: 'stopped', countdownEnd: 0, revealedCount: 1 })
+    });
+    pollRoom();
+  }
 }
 
-async function saveMyAnswers(forceEvenStopped = false) {
-  if (!state.playerId || !state.roomData) return;
-  if (state.roomData.rounds?.[state.roomData.round || 1]?.locked) return;
-  if (!forceEvenStopped && state.roomData.status === 'locked') return;
+function onPlayerInput(cat, value) {
+  inputCache[cat] = value;
+  // فعال یا غیرفعال کردن زنده دکمه استاپ
+  if (state.roomData && state.roomData.status === 'playing') {
+    const cats = getCats(state.roomData);
+    const allFilled = cats.every(c => (inputCache[c] || '').trim().length > 0);
+    document.getElementById('btnPlayerStop').disabled = !allFilled;
+    // ذخیره خودکار هنگام تایپ با تاخیر ۸۰۰ms
+    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => saveMyAnswers(false), 800);
+  }
+}
+
+async function saveMyAnswers(force = false) {
+  if (!state.playerId || !state.roomData) return false;
   const round = state.roomData.round || 1;
+  if (state.roomData.rounds?.[round]?.locked) return false;
+  if (!force && state.roomData.status !== 'playing') return false;
   const cats = getCats(state.roomData);
+  if (!cats.length || !document.getElementById(`inp_${cats[0]}`)) return false;
   const answers = {};
   cats.forEach(c => {
     const el = document.getElementById(`inp_${c}`);
     answers[c] = el ? el.value.trim() : (inputCache[c] || '');
   });
-  await fbFetch(`rooms/${state.roomCode}/rounds/${round}/answers/${state.playerId}`, {
-    method: 'PUT',
-    body: JSON.stringify(answers)
-  });
-  document.getElementById('saveStatus').textContent = '✅ ذخیره شد در ' + new Date().toLocaleTimeString('fa-IR');
+  try {
+    await fbFetch(`rooms/${state.roomCode}/rounds/${round}/answers/${state.playerId}`, {
+      method: 'PUT',
+      body: JSON.stringify(answers)
+    });
+    document.getElementById('saveStatus').textContent = '✅ ذخیره شد در ' + new Date().toLocaleTimeString('fa-IR');
+    return true;
+  } catch {
+    document.getElementById('saveStatus').textContent = '⚠️ خطا در ذخیره! در حال تلاش مجدد...';
+    return false;
+  }
 }
 
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden && state.role === 'player' && state.roomCode && state.playerId && state.roomData?.status === 'playing') {
-    const current = state.roomData.players?.[state.playerId]?.tabSwitches || 0;
+    const cur = state.roomData.players?.[state.playerId]?.tabSwitches || 0;
     try {
       await fbFetch(`rooms/${state.roomCode}/players/${state.playerId}/tabSwitches`, {
         method: 'PUT',
-        body: JSON.stringify(current + 1)
+        body: JSON.stringify(cur + 1)
       });
     } catch {}
   }
 });
 
-function computeRoundScores(roundObj, playersObj, cats) {
+function computeRoundScores(roundObj, playersObj, cats, letter, type) {
   const answersObj = (roundObj && roundObj.answers) || {};
   const rejectedObj = (roundObj && roundObj.rejected) || {};
+  const votesObj = (roundObj && roundObj.votes) || {};
   const pids = Object.keys(playersObj || {});
+  const targetFirst = normalizeLetter(letter);
 
   const cellScores = {};
   const roundTotals = {};
@@ -617,22 +903,40 @@ function computeRoundScores(roundObj, playersObj, cats) {
 
   cats.forEach(cat => {
     cellScores[cat] = {};
+    const validEntries = [];
     const freq = {};
-    pids.forEach(pid => {
-      const raw = (answersObj[pid] && answersObj[pid][cat]) || '';
-      const norm = normalizeAnswer(raw);
-      if (norm) freq[norm] = (freq[norm] || 0) + 1;
-    });
 
     pids.forEach(pid => {
       const raw = (answersObj[pid] && answersObj[pid][cat]) || '';
       const norm = normalizeAnswer(raw);
+      const edge = type === 'last' ? norm.slice(-1) : normalizeLetter(raw);
+      const firstOk = targetFirst ? (edge === targetFirst) : true;
       const isRej = !!(rejectedObj[cat] && rejectedObj[cat][pid]);
-      let autoScore = 0;
-      if (norm) autoScore = (freq[norm] > 1) ? 5 : 10;
-      const finalScore = isRej ? 0 : autoScore;
-      cellScores[cat][pid] = { text: raw, score: finalScore, autoScore, rejected: isRej };
-      roundTotals[pid] += finalScore;
+      const voteMap = (votesObj[cat] && votesObj[cat][pid]) || {};
+      const voteDown = Object.values(voteMap).filter(v => v === 'reject').length;
+      const myVoted = !!(state.playerId && voteMap[state.playerId] === 'reject');
+      // در بازی دونفره رأی مشکوک فقط علامت‌گذاری می‌شود و میزبان تصمیم می‌گیرد
+      const autoRejectedByVote = pids.length > 2 && voteDown > pids.length / 2;
+      const ok = !!norm && firstOk && !isRej && !autoRejectedByVote;
+      if (ok) {
+        validEntries.push({ pid, norm });
+        freq[norm] = (freq[norm] || 0) + 1;
+      }
+      cellScores[cat][pid] = { raw, norm, firstOk, isRej, voteDown, myVoted, autoRejectedByVote, score: 0 };
+    });
+
+    pids.forEach(pid => {
+      const entry = cellScores[cat][pid];
+      if (!entry.norm || !entry.firstOk || entry.isRej || entry.autoRejectedByVote) {
+        entry.score = 0;
+      } else if (validEntries.length === 1) {
+        entry.score = 20;
+      } else {
+        entry.score = (freq[entry.norm] > 1) ? 5 : 10;
+      }
+      entry.base = entry.score;
+      if (type === 'gold') entry.score *= 2;
+      roundTotals[pid] += entry.score;
     });
   });
 
@@ -641,36 +945,53 @@ function computeRoundScores(roundObj, playersObj, cats) {
 
 async function toggleReject(cat, pid) {
   if (state.role !== 'host') return;
-  const data = state.roomData;
-  const round = data.round || 1;
-  if (data.rounds?.[round]?.locked) return;
-  const cur = !!(data.rounds?.[round]?.rejected?.[cat]?.[pid]);
+  const round = state.roomData.round || 1;
+  if (state.roomData.rounds?.[round]?.locked) return;
+  const cur = !!(state.roomData.rounds?.[round]?.rejected?.[cat]?.[pid]);
   await fbFetch(`rooms/${state.roomCode}/rounds/${round}/rejected/${encodeURIComponent(cat)}/${pid}`, {
-    method: 'PUT',
-    body: JSON.stringify(!cur)
+    method: 'PUT', body: JSON.stringify(!cur)
   });
   pollRoom();
 }
 
-async function approveAllInRow(cat) {
-  if (state.role !== 'host') return;
-  const data = state.roomData;
-  const round = data.round || 1;
-  if (data.rounds?.[round]?.locked) return;
-  await fbFetch(`rooms/${state.roomCode}/rounds/${round}/rejected/${encodeURIComponent(cat)}`, {
-    method: 'DELETE'
-  });
+// رأی مشکوک با امکان پس گرفتن (toggle)
+async function voteSuspicious(cat, pid) {
+  if (state.role !== 'player' || !state.playerId) return;
+  const round = state.roomData.round || 1;
+  if (state.roomData.rounds?.[round]?.locked) return;
+  const cur = state.roomData.rounds?.[round]?.votes?.[cat]?.[pid]?.[state.playerId] === 'reject';
+  const path = `rooms/${state.roomCode}/rounds/${round}/votes/${encodeURIComponent(cat)}/${pid}/${state.playerId}`;
+  if (cur) {
+    await fbFetch(path, { method: 'DELETE' });
+  } else {
+    await fbFetch(path, { method: 'PUT', body: JSON.stringify('reject') });
+  }
+  pollRoom();
+}
+
+async function revealNextTvCategory() {
+  if (state.role !== 'host' || !state.roomData) return;
+  const cats = getCats(state.roomData);
+  const cur = state.roomData.revealedCount || 0;
+  const next = Math.min(cats.length, cur + 1);
+  await fbFetch(`rooms/${state.roomCode}`, { method: 'PATCH', body: JSON.stringify({ revealedCount: next }) });
+  pollRoom();
+}
+
+async function revealAllTvCategories() {
+  if (state.role !== 'host' || !state.roomData) return;
+  const cats = getCats(state.roomData);
+  await fbFetch(`rooms/${state.roomCode}`, { method: 'PATCH', body: JSON.stringify({ revealedCount: cats.length }) });
   pollRoom();
 }
 
 async function lockAndSaveRound() {
-  if (state.role !== 'host') return;
-  const data = state.roomData;
-  const round = data.round || 1;
-  if (data.rounds?.[round]?.locked) return;
-  const cats = getCats(data);
-  const players = data.players || {};
-  const { roundTotals } = computeRoundScores(data.rounds?.[round], players, cats);
+  if (state.role !== 'host' || !state.roomData) return;
+  const round = state.roomData.round || 1;
+  if (state.roomData.rounds?.[round]?.locked) return;
+  const cats = getCats(state.roomData);
+  const players = state.roomData.players || {};
+  const { roundTotals } = computeRoundScores(state.roomData.rounds?.[round], players, cats, state.roomData.currentLetter, state.roomData.roundType);
 
   const updates = {};
   Object.keys(players).forEach(pid => {
@@ -687,26 +1008,149 @@ async function lockAndSaveRound() {
   pollRoom();
 }
 
+async function playAgain() {
+  if (state.role !== 'host' || !state.roomData) return;
+  if (!confirm('همه‌ی امتیازها و راندهای قبلی صفر می‌شوند. مطمئن هستید که می‌خواهید بازی را از اول شروع کنید؟')) return;
+  const players = state.roomData.players || {};
+  const updates = {
+    roundType: 'normal', roundCats: null, playEndsAt: 0,
+    round: 1,
+    usedLetters: [],
+    currentLetter: '',
+    status: 'waiting',
+    countdownEnd: 0,
+    revealedCount: 0,
+    stoppedBy: '',
+    rounds: {}
+  };
+  Object.keys(players).forEach(pid => {
+    updates[`players/${pid}/totalScore`] = 0;
+    updates[`players/${pid}/tabSwitches`] = 0;
+  });
+  await fbFetch(`rooms/${state.roomCode}`, { method: 'PATCH', body: JSON.stringify(updates) });
+  autoSwitchedWinner = false;
+  switchMode('tv');
+  pollRoom();
+}
+
+async function startNextRound() {
+  if (state.role !== 'host' || !state.roomData) return;
+  const curRound = state.roomData.round || 1;
+  if (!state.roomData.rounds?.[curRound]?.locked) {
+    return showError('لطفاً ابتدا دکمه‌ی «ثبت و قفل نهایی راند» را بزنید تا امتیاز این راند از بین نرود.');
+  }
+  const totalRounds = state.roomData.totalRounds || 5;
+  if (curRound >= totalRounds) {
+    await fbFetch(`rooms/${state.roomCode}`, { method: 'PATCH', body: JSON.stringify({ status: 'finished' }) });
+    switchMode('winner');
+    return;
+  }
+  await fbFetch(`rooms/${state.roomCode}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ round: curRound + 1, status: 'waiting', roundType: 'normal', roundCats: null, playEndsAt: 0, currentLetter: '', countdownEnd: 0, revealedCount: 0, stoppedBy: '' })
+  });
+  switchMode('tv');
+  pollRoom();
+}
+
+function updateCountdownUi() {
+  const data = state.roomData;
+  if (!data) return;
+  const endTs = data.countdownEnd || 0;
+  const rem = Math.max(0, Math.ceil((endTs - Date.now()) / 1000));
+
+  if (data.status === 'countdown') {
+    document.getElementById('tvCountdownBox').classList.remove('hidden');
+    document.getElementById('tvCountdownBox').textContent = rem > 0 ? rem : 'شروع!';
+    document.getElementById('tvLetter').classList.add('hidden');
+    const pBanner = document.getElementById('playerCountdownBanner');
+    pBanner.classList.remove('hidden');
+    pBanner.textContent = `⏳ بازی تا ${rem} ثانیه دیگر شروع می‌شود...`;
+    if (rem === 0 && state.role === 'host') {
+      fbFetch(`rooms/${state.roomCode}`, { method: 'PATCH', body: JSON.stringify({ status: 'playing', countdownEnd: 0, playEndsAt: data.roundType === 'blitz' ? Date.now() + 30000 : 0 }) }).then(pollRoom);
+    }
+  } else if (data.status === 'stopping') {
+    document.getElementById('tvCountdownBox').classList.remove('hidden');
+    document.getElementById('tvCountdownBox').textContent = `استاپ! ${rem}`;
+    document.getElementById('tvLetter').classList.remove('hidden');
+    const pBanner = document.getElementById('playerCountdownBanner');
+    pBanner.classList.remove('hidden');
+    pBanner.textContent = `✋ استاپ خورد! ${rem} ثانیه تا ثبت خودکار پاسخ‌ها...`;
+    if (rem === 0) finalizeStopNow();
+  } else if (data.status === 'playing' && data.playEndsAt) {
+    const left = Math.max(0, Math.ceil((data.playEndsAt - Date.now()) / 1000));
+    const box = document.getElementById('tvCountdownBox');
+    box.classList.remove('hidden');
+    box.textContent = left;
+    document.getElementById('tvLetter').classList.remove('hidden');
+    const banner = document.getElementById('playerCountdownBanner');
+    banner.classList.remove('hidden');
+    banner.textContent = `⚡ ${left} ثانیه مانده`;
+    if (left === 0 && state.role === 'host' && timeUpSent !== data.playEndsAt) {
+      timeUpSent = data.playEndsAt;
+      triggerStopWithCountdown('تایمر').catch(() => { timeUpSent = 0; });
+    }
+  } else {
+    document.getElementById('tvCountdownBox').classList.add('hidden');
+    document.getElementById('tvLetter').classList.remove('hidden');
+    document.getElementById('playerCountdownBanner').classList.add('hidden');
+  }
+}
+
 function renderAll() {
   const data = state.roomData;
   if (!data) return;
+  document.getElementById('hostPlayAgainWrap')
+    .classList.toggle('hidden', !(state.role === 'host' && data.status === 'finished'));
   const cats = getCats(data);
   const round = data.round || 1;
+  const totalRounds = data.totalRounds || 5;
   const players = data.players || {};
   const pids = Object.keys(players);
   const isHost = state.role === 'host';
+  const showLetter = data.status !== 'waiting' && data.status !== 'countdown';
+
+  if (lastRenderedRound !== round) {
+    inputCache = {};
+    lastRenderedRound = round;
+    loadedServerAnswersForRound = null;
+    lastAutoSavedStopRound = null;
+    cats.forEach(c => {
+      const el = document.getElementById(`inp_${c}`);
+      if (el) el.value = '';
+    });
+  }
+
+  // بازیابی پاسخ‌های ذخیره‌شده از سرور پس از رفرش
+  if (state.role === 'player' && state.playerId && loadedServerAnswersForRound !== round) {
+    const serverAns = data.rounds?.[round]?.answers?.[state.playerId];
+    if (serverAns) {
+      cats.forEach(c => {
+        if (typeof serverAns[c] === 'string' && !inputCache[c]) {
+          inputCache[c] = serverAns[c];
+        }
+      });
+    }
+    loadedServerAnswersForRound = round;
+  }
 
   const statusMap = {
     waiting: 'در انتظار شروع',
+    countdown: 'شمارش معکوس شروع...',
     playing: 'در حال بازی...',
-    stopped: `استاپ خورد! (${data.stoppedBy || ''})`,
-    locked: 'راند قفل و ثبت شد'
+    stopping: 'ثبت خودکار تا ۵ ثانیه...',
+    stopped: `استاپ خورد (${escapeHtml(data.stoppedBy || '')})`,
+    locked: 'راند قفل و ثبت شد',
+    finished: 'بازی تمام شد'
   };
 
-  // --- تلویزیون ---
-  document.getElementById('tvRoundBadge').textContent = `راند ${round}`;
-  document.getElementById('tvLetter').textContent = data.currentLetter || '؟';
+  // تلویزیون
+  document.getElementById('tvRoundBadge').textContent = `راند ${round} از ${totalRounds}` + (data.roundType && data.roundType !== 'normal' ? ` — ${ROUND_TYPES[data.roundType]}` : '');
+  document.getElementById('roundTypeSelect').disabled = data.status !== 'waiting';
+  document.getElementById('tvLetter').textContent = showLetter ? (data.currentLetter || '؟') : '؟';
   document.getElementById('tvStatusBadge').textContent = statusMap[data.status] || data.status;
+  document.getElementById('btnStartCountdown').disabled = data.status !== 'waiting';
+  document.getElementById('btnHostStop').disabled = data.status !== 'playing';
 
   document.getElementById('tvPlayersList').innerHTML = pids.length === 0
     ? 'هنوز بازیکنی وارد نشده است.'
@@ -714,7 +1158,7 @@ function renderAll() {
         const p = players[pid];
         const cheat = p.tabSwitches || 0;
         return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border);">
-          <b>${p.name}</b>
+          <div style="display:flex; align-items:center; gap:8px;">${avatarHtml(p)}<b>${escapeHtml(p.name)}</b></div>
           <span class="badge ${cheat > 0 ? 'danger' : ''}">خروج از تب: ${cheat}</span>
         </div>`;
       }).join('');
@@ -722,100 +1166,154 @@ function renderAll() {
   const sorted = pids.map(pid => players[pid]).sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
   document.getElementById('tvLeaderboard').innerHTML = sorted.length === 0
     ? 'هنوز بازیکنی ثبت نشده.'
-    : sorted.map((p, i) => `<div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid var(--border);">
-        <span>${i+1}. <b>${p.name}</b></span>
+    : sorted.map((p, i) => `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:8px;">${i+1}. ${avatarHtml(p)}<b>${escapeHtml(p.name)}</b></div>
         <span class="badge live">${p.totalScore || 0} امتیاز</span>
       </div>`).join('');
 
-  // --- نتایج ---
+  // نتایج
   document.getElementById('resRoundNum').textContent = round;
-  document.getElementById('resLetter').textContent = data.currentLetter || '؟';
+  document.getElementById('resLetter').textContent = showLetter ? (data.currentLetter || '؟') : '؟';
   const isLocked = !!(data.rounds?.[round]?.locked);
+  const canViewResults = isHost || data.status === 'stopped' || data.status === 'locked' || data.status === 'finished';
   document.getElementById('roundLockedAlert').classList.toggle('hidden', !isLocked);
-  document.getElementById('btnLockRound').disabled = isLocked;
+  document.getElementById('btnLockRound').disabled = isLocked || data.status !== 'stopped';
+  document.getElementById('btnNextRound').disabled = !isLocked;
 
-  if (pids.length === 0) {
-    document.getElementById('resultsTableWrap').innerHTML = '<div style="padding:20px; text-align:center;" class="muted">هنوز بازیکنی در اتاق نیست.</div>';
+  const spotlightBox = document.getElementById('tvSpotlightBox');
+
+  if (!canViewResults) {
+    spotlightBox.classList.add('hidden');
+    document.getElementById('resultsTableWrap').innerHTML = '<div style="padding:24px; text-align:center;" class="muted">🔒 پاسخ‌های بقیه تا پایان راند مخفی است.</div>';
+  } else if (pids.length === 0) {
+    spotlightBox.classList.add('hidden');
+    document.getElementById('resultsTableWrap').innerHTML = '<div style="padding:20px; text-align:center;" class="muted">بازیکنی در اتاق نیست.</div>';
   } else {
-    const { cellScores, roundTotals } = computeRoundScores(data.rounds?.[round], players, cats);
-    let html = `<table><thead><tr><th>دسته‌بندی</th>`;
-    pids.forEach(pid => {
-      const cheat = players[pid].tabSwitches || 0;
-      html += `<th>${players[pid].name}${cheat ? `<div class="muted" style="color:#fca5a5;">تقلب: -${cheat}</div>` : ''}</th>`;
-    });
-    if (isHost) html += `<th>عملیات ردیف</th>`;
+    const { cellScores, roundTotals } = computeRoundScores(data.rounds?.[round], players, cats, data.currentLetter, data.roundType);
+    const revCount = data.revealedCount ? Math.min(cats.length, Math.max(1, data.revealedCount)) : cats.length;
+    const visibleCats = cats.slice(0, revCount);
+
+    // نمایش بزرگ دسته فعال در تلویزیون
+    const activeCat = visibleCats[visibleCats.length - 1];
+    if (activeCat && (data.status === 'stopped' || data.status === 'locked')) {
+      spotlightBox.classList.remove('hidden');
+      spotlightBox.innerHTML = `
+        <div class="spotlight-title">🎯 دسته فعال: ${escapeHtml(activeCat)} (${revCount} از ${cats.length})</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          ${pids.map(pid => {
+            const c = cellScores[activeCat][pid];
+            return `<div class="badge ${c.score > 0 ? 'live' : 'danger'}" style="font-size:0.95rem; padding:6px 12px;">
+              ${escapeHtml(players[pid].name)}: ${escapeHtml(c.raw || '—')} (${c.score})
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      spotlightBox.classList.add('hidden');
+    }
+
+    let html = `<table><thead><tr><th>دسته</th>`;
+    pids.forEach(pid => html += `<th>${escapeHtml(players[pid].name)}</th>`);
     html += `</tr></thead><tbody>`;
 
-    cats.forEach(cat => {
-      html += `<tr><td class="cat-cell">${cat}</td>`;
+    visibleCats.forEach(cat => {
+      html += `<tr><td class="cat-cell">${escapeHtml(cat)}</td>`;
       pids.forEach(pid => {
         const c = cellScores[cat][pid];
-        const cls = c.rejected ? 'rejected' : (c.score === 10 ? 'score-10' : (c.score === 5 ? 'score-5' : 'score-0'));
-        const clickAttr = isHost && !isLocked ? `onclick="toggleReject('${cat}', '${pid}')"` : '';
+        const cls = c.isRej || c.autoRejectedByVote ? 'rejected' : (c.base === 20 ? 'score-20' : (c.base === 10 ? 'score-10' : (c.base === 5 ? 'score-5' : 'score-0')));
+        const clickAttr = isHost && !isLocked ? `onclick="toggleReject('${escapeHtml(cat)}','${pid}')"` : '';
+        const voteBtn = (!isHost && !isLocked && c.raw && pid !== state.playerId)
+          ? `<button class="btn btn-ghost btn-sm" onclick="voteSuspicious('${escapeHtml(cat)}','${pid}')">${c.myVoted ? 'پس گرفتن رأی' : 'رأی مشکوک'} (${c.voteDown})</button>` : '';
         html += `<td>
           <div class="ans-cell ${cls} ${(!isHost || isLocked) ? 'readonly' : ''}" ${clickAttr}>
-            <span class="ans-text">${c.text || '—'}</span>
-            <span class="ans-pts">${c.rejected ? 'رد شد (0)' : c.score + ' امتیاز'}</span>
+            <span class="ans-text">${escapeHtml(c.raw || '—')}</span>
+            <span class="ans-pts">${!c.firstOk && c.raw ? 'مغایر حرف (0)' : (c.score + ' امتیاز')}${(!c.isRej && !c.autoRejectedByVote && c.voteDown > 0 && pids.length === 2) ? ' ⚠️ مشکوک' : ''}</span>
+            ${voteBtn}
           </div>
         </td>`;
       });
-      if (isHost) {
-        html += `<td><button class="btn btn-success btn-sm" ${isLocked ? 'disabled' : ''} onclick="approveAllInRow('${cat}')">✅ تأیید کل</button></td>`;
-      }
       html += `</tr>`;
     });
 
-    html += `<tr style="background:#182140; font-weight:900;"><td>جمع این راند</td>`;
+    const visibleTotals = {};
     pids.forEach(pid => {
-      html += `<td style="font-size:1.1rem; color:#86efac;">${roundTotals[pid] || 0}</td>`;
+      visibleTotals[pid] = visibleCats.reduce((sum, cat) => sum + ((cellScores[cat]?.[pid]?.score) || 0), 0);
     });
-    if (isHost) html += `<td>—</td>`;
+    const isPartial = visibleCats.length < cats.length;
+    html += `<tr style="background:#182244; font-weight:900;"><td>${isPartial ? 'جمع تا اینجا' : 'جمع راند'}</td>`;
+    pids.forEach(pid => html += `<td style="color:#86efac;">${visibleTotals[pid] || 0}</td>`);
     html += `</tr></tbody></table>`;
     document.getElementById('resultsTableWrap').innerHTML = html;
   }
 
-  // --- بازیکن ---
+  // بازیکن
   if (state.role === 'player' && state.playerId) {
     const me = players[state.playerId] || { name: state.playerName, tabSwitches: 0 };
+    document.getElementById('meAvatar').innerHTML = avatarHtml(me);
     document.getElementById('meName').textContent = me.name;
-    document.getElementById('meLetter').textContent = data.currentLetter || '؟';
-    document.getElementById('meStatus').textContent = statusMap[data.status] || data.status;
+    document.getElementById('meLetter').textContent = showLetter ? (data.currentLetter || '؟') : '؟';
+    document.getElementById('meStatus').textContent = (statusMap[data.status] || data.status) + (data.roundType && data.roundType !== 'normal' ? ` | ${ROUND_TYPES[data.roundType]}` : '');
     document.getElementById('meCheatBadge').textContent = `خروج از تب: ${me.tabSwitches || 0}`;
 
     const canPlay = data.status === 'playing';
-    document.getElementById('playerWaitNotice').classList.toggle('hidden', canPlay);
-    document.getElementById('btnPlayerStop').disabled = !canPlay;
-    document.getElementById('btnSaveAnswers').disabled = !canPlay && data.status !== 'stopped';
+    document.getElementById('playerWaitNotice').classList.toggle('hidden', data.status !== 'waiting');
+    document.getElementById('btnSaveAnswers').disabled = !canPlay && data.status !== 'stopping';
 
     const grid = document.getElementById('playerInputsGrid');
-    if (grid.children.length !== cats.length) {
+    if (grid.dataset.cats !== cats.join('|')) {
+      grid.dataset.cats = cats.join('|');
       grid.innerHTML = cats.map(c => `<div>
-        <label>${c}</label>
-        <input id="inp_${c}" placeholder="با حرف «${data.currentLetter || ''}»..." oninput="inputCache['${c}']=this.value" />
+        <label>${escapeHtml(c)}</label>
+        <input id="inp_${escapeHtml(c)}" placeholder="در انتظار شروع..." oninput="onPlayerInput('${escapeHtml(c)}', this.value)" />
       </div>`).join('');
     }
+    const allFilled = cats.every(c => (inputCache[c] || '').trim().length > 0);
+    document.getElementById('btnPlayerStop').disabled = !(canPlay && allFilled);
+
     cats.forEach(c => {
       const el = document.getElementById(`inp_${c}`);
       if (el) {
         el.disabled = !canPlay;
-        el.placeholder = `با حرف «${data.currentLetter || ''}»...`;
-        if (document.activeElement !== el && typeof inputCache[c] === 'string') {
-          el.value = inputCache[c];
-        }
+        el.placeholder = showLetter ? `${data.roundType === 'last' ? 'آخرش' : 'با حرف'} «${data.currentLetter || ''}»...` : 'در انتظار شروع...';
+        if (document.activeElement !== el && typeof inputCache[c] === 'string') el.value = inputCache[c];
       }
     });
   }
+
+  // برنده
+  document.getElementById('winnerPodium').innerHTML = sorted.length === 0
+    ? '<div class="muted">هنوز امتیازی ثبت نشده است.</div>'
+    : sorted.map((p, i) => `<div class="podium-card ${i === 0 ? 'first' : ''}">
+        <div style="font-size:2rem;">${i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : '🎖️'))}</div>
+        <div style="margin:6px 0;">${avatarHtml(p)}</div>
+        <div style="font-weight:900; font-size:1.15rem;">${escapeHtml(p.name)}</div>
+        <div class="badge live" style="margin-top:8px;">${p.totalScore || 0} امتیاز</div>
+      </div>`).join('');
+
+  updateCountdownUi();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  initHomeUi();
   const params = new URLSearchParams(window.location.search);
   const roomParam = (params.get('room') || '').trim().toUpperCase();
   if (roomParam) {
     document.getElementById('joinCodeInput').value = roomParam;
     const banner = document.getElementById('qrDetectedBanner');
-    banner.textContent = `کد اتاق ${roomParam} از لینک QR شناسایی شد. نام خود را وارد کنید و روی «ورود به بازی» بزنید.`;
+    banner.textContent = `کد اتاق ${roomParam} از QR شناسایی شد.`;
     banner.classList.remove('hidden');
   }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('esm_session') || 'null');
+    if (saved && saved.roomCode) {
+      state.roomCode = saved.roomCode;
+      state.role = saved.role || 'player';
+      state.playerId = saved.playerId || null;
+      state.playerName = saved.playerName || '';
+      state.mode = state.role === 'host' ? 'tv' : 'player';
+      enterRoom();
+    }
+  } catch {}
 });
 </script>
 </body>
